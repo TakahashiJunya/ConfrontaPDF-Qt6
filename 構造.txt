@@ -1,0 +1,127 @@
+┌──────────────────────────────────────────────┐
+│          レイヤー1：純粋関数（画像処理）       │
+│  computeVisualDiffRectsFast                  │
+│  normalizeRectsFast                          │
+│  computeTextDiffFast                         │
+└──────────────────────────────────────────────┘
+                     │
+                     ▼
+┌──────────────────────────────────────────────┐
+│   レイヤー2：CompareEngine（PDF座標変換・DPI） │
+│  renderPageCached                            │
+│  rectPixelsToPdfFast                         │
+│  strictVisualDiffRects                       │
+│  fastVisualDiffRects                         │
+│  strictTextDiffRects                         │
+│  fastTextDiffRects                           │
+│  comparePagePair                             │
+└──────────────────────────────────────────────┘
+                     │
+                     ▼
+┌──────────────────────────────────────────────┐
+│        レイヤー3：GUI / CLI（利用側）         │
+│  drawDiffRects / populatePixmapsDiff         │
+│  CLI 出力                                    │
+└──────────────────────────────────────────────┘
+
+
+
+CompareFastVisual → fastVisualDiffRects → computeVisualDiffRectsFast
+CompareVisual → strictVisualDiffRects → computeVisualDiffRectsStrict
+
+
+
+
+
+✔ strictTextDiffRects
+文字単位 or 単語単位の 高精度比較
+
+DPI に依存しない
+
+TextBox をすべて比較
+
+LCS（Hirschberg）で完全比較
+
+遅いが精度が高い
+
+
+✔ fastTextDiffRects
+軽量テキスト比較
+
+TextBox を行単位にまとめる（クラスタリング）
+
+ハッシュ比較で高速化
+
+LCS を使わない or 簡易版
+
+精度は落ちるが高速
+
+
+strictTextDiffRects()
+│
+├─ extractTextBoxesCached()
+├─ clusterTextLines()
+│
+├─ for each line pair:
+│     ├─ if hash equal → skip
+│     ├─ else:
+│     │     ├─ Characters: computeLcsDiffCharacters()
+│     │     └─ Words: computeLcsDiffWords()
+│     │
+│     └─ diff bbox を収集
+│
+├─ normalizeRectsFast()
+└─ return
+
+
+
+MainWindow::on_compareButton_clicked()
+    ↓
+MainWindow::compare()
+    ↓
+CompareEngine::compareDocuments()
+    ↓（ページごと）
+CompareEngine::comparePageDiff()
+    ↓
+  VisualDiff（strict / fast）
+    ↓
+  TextDiff（fast / characters / words）
+    ↓
+  mergedRects 作成
+    ↓
+ComparePageResult を返す
+    ↓
+CompareResults に蓄積
+    ↓
+MainWindow::compare() が GUI に反映
+
+
+
+MainWindow::compare()
+    ↓
+CompareEngine::comparePageDiff()
+    ↓
+VisualDiff + TextDiff
+    ↓
+ComparePageResult を返す
+    ↓
+populatePixmapsDiff()
+    ↓
+viewDiffComboBox を更新
+    ↓
+updateUiSinglePage()
+
+
+compareCurrentPage()
+    → CompareEngine::comparePageDiff()
+    → populatePixmapsDiff()
+    → updateViews()
+
+compareAllPages()
+    → CompareEngine::compareDocuments()
+    → populateDiffComboBox()
+    → showPage(index)
+        → CompareEngine::comparePageDiff()
+        → populatePixmapsDiff()
+        → updateViews()
+
