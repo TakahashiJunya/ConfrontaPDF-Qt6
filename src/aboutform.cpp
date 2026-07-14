@@ -33,7 +33,7 @@ AboutForm::AboutForm(QWidget *parent) : QDialog(parent)
     aboutBrowser->setOpenExternalLinks(true);
     aboutBrowser->setHtml(tr(
     "<table border=0>"
-    "<tr><td width=90%><b>%1</a> %2</b> by Junya Takahashi</td><td rowspan=5><img align=right src=\":/icon.png\"></td></tr>"
+    "<tr><td width=90%><b>%1</a> %2</b> by Junya Takahashi</td><td rowspan=5><img align=right src=\":images/icon.png\"></td></tr>"
     "<tr><td>&lt;j.t19790714@gmail.com&gt;.</td></tr>"
     "<tr><td>Site: <a href='https://github.com/TakahashiJunya/ConfrontaPDF-Qt6'>github.com/TakahashiJunya/ConfrontaPDF-Qt6</a></td></tr>"
     "<tr><td>Report issues at: <a href='https://github.com/TakahashiJunya/ConfrontaPDF-Qt6/issues'>github.com/TakahashiJunya/ConfrontaPDF-Qt6/issues</a></td></tr>"

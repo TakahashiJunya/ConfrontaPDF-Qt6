@@ -1,6 +1,6 @@
 import os
 
-BASE = "resources/poppler"
+BASE = "resources/poppler-data"
 OUT = "resources.qrc"
 
 xml = []
@@ -9,9 +9,9 @@ xml.append('<RCC version="1.0">')
 
 # 既存リソース
 xml.append('  <qresource prefix="/">')
-xml.append('    <file alias="icon.png">images/icon.png</file>')
-xml.append('    <file alias="left.png">images/left.png</file>')
-xml.append('    <file alias="right.png">images/right.png</file>')
+xml.append('    <file alias="icon.png">resources/images/icon.png</file>')
+xml.append('    <file alias="left.png">resources/images/left.png</file>')
+xml.append('    <file alias="right.png">resources/images/right.png</file>')
 xml.append('    <file>confrontapdf_cz.qm</file>')
 xml.append('    <file>confrontapdf_de.qm</file>')
 xml.append('    <file>confrontapdf_fr.qm</file>')
@@ -19,7 +19,7 @@ xml.append('    <file>help.html</file>')
 xml.append('  </qresource>')
 
 # Poppler データ
-xml.append('  <qresource prefix="/poppler">')
+xml.append('  <qresource prefix="/poppler-data">')
 
 for root, dirs, files in os.walk(BASE):
     for f in files:

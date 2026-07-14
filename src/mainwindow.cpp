@@ -124,7 +124,7 @@ MainWindow::MainWindow(const Debug debug,
     //logDockWidget->resize(logDockWidget->minimumSizeHint());
 
     setWindowTitle(AboutForm::ProgramName);
-    setWindowIcon(QIcon(":/icon.png"));
+    setWindowIcon(QIcon(":/resources/images/icon.png"));
     compareComboBox->setCurrentIndex(static_cast<int>(startupParameters->comparisonMode()));
     QMetaObject::invokeMethod(this, "initialize", Qt::QueuedConnection,
     Q_ARG(QString, startupParameters->file1()),
@@ -279,12 +279,12 @@ void MainWindow::createWidgets(const QString &filename1,
             "<p>Navigate to the previous pair of pages.");
 
 #if QT_VERSION >= 0x040600
-    previousButton->setIcon(QIcon(":/left.png"));
+    previousButton->setIcon(QIcon(":/resources/images/left.png"));
 #endif
     nextButton = new QPushButton(tr("Ne&xt"));
     nextButton->setToolTip("<p>Navigate to the next pair of pages.");
 #if QT_VERSION >= 0x040600
-    nextButton->setIcon(QIcon(":/right.png"));
+    nextButton->setIcon(QIcon(":/resources/images/right.png"));
 #endif
     zoomLabel = new QLabel(tr("&Zoom:"));
     zoomLabel->setToolTip(tr("<p>Determines the scale at which the "

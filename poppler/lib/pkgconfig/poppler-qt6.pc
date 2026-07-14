@@ -1,0 +1,12 @@
+prefix=C:/dev/poppler-build/_install/poppler
+libdir=C:/dev/poppler-build/_install/poppler/lib
+includedir=C:/dev/poppler-build/_install/poppler/include
+
+Name: poppler-qt6
+Description: Qt6 bindings for poppler
+Version: 24.07.0
+Requires: 
+Requires.private: poppler = 24.07.0
+
+Libs: -L${libdir} -lpoppler-qt6
+Cflags: -I${includedir}/poppler/qt6

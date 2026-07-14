@@ -1,66 +1,73 @@
 # part of ConfrontaPDF project
 
-HEADERS	     += mainwindow.hpp \
-    compare_engine.h \
-    comparemode.h \
-    comparepageresult.hpp \
-    differencetype.h \
-    drawmode.h \
-    pdfdocument.h \
-    pdfpage.h \
-    pdftextbox.h \
-    pure_diff.h \
-    pure_diff_text.h \
-    showmode.h \
-    viewrenderer.h \
-    startupparameters.h \
-    utils.h \
-    status.h \
-    compareresults.h \
-    docinfo.h \
-    batchcompare.h \
-    commandlinemanager.h
-SOURCES      += mainwindow.cpp \
-    compare_engine.cpp \
-    pdfdocument.cpp \
-    pdfpage.cpp \
-    pure_diff.cpp \
-    pure_diff_text.cpp \
-    viewrenderer.cpp \
-    startupparameters.cpp \
-    utils.cpp \
-    status.cpp \
-    compareresults.cpp \
-    docinfo.cpp \
-    batchcompare.cpp \
-    commandlinemanager.cpp
-HEADERS	     += textitem.hpp
-SOURCES	     += textitem.cpp
-HEADERS	     += aboutform.hpp
-SOURCES      += aboutform.cpp
-HEADERS	     += optionsform.hpp
-SOURCES      += optionsform.cpp
-HEADERS	     += helpform.hpp
-SOURCES      += helpform.cpp
-HEADERS	     += saveform.hpp
-SOURCES      += saveform.cpp
-HEADERS	     += generic.hpp
-SOURCES	     += generic.cpp
-HEADERS	     += sequence_matcher.hpp
-SOURCES      += sequence_matcher.cpp
-SOURCES      += main.cpp
-HEADERS	     += lineedit.hpp
-SOURCES	     += lineedit.cpp
-HEADERS	     += label.hpp
-SOURCES	     += label.cpp
-RESOURCES    += resources.qrc
-TRANSLATIONS += confrontapdf_cz.ts
-TRANSLATIONS += confrontapdf_fr.ts
-TRANSLATIONS += confrontapdf_de.ts
-TRANSLATIONS += confrontapdf_es.ts
-CODECFORTR    = UTF-8
+INCLUDEPATH += $$PWD/src
+
+HEADERS += \
+    src/mainwindow.hpp \
+    src/compare_engine.h \
+    src/comparemode.h \
+    src/comparepageresult.hpp \
+    src/differencetype.h \
+    src/drawmode.h \
+    src/pdfdocument.h \
+    src/pdfpage.h \
+    src/pdftextbox.h \
+    src/pure_diff.h \
+    src/pure_diff_text.h \
+    src/showmode.h \
+    src/viewrenderer.h \
+    src/startupparameters.h \
+    src/utils.h \
+    src/status.h \
+    src/compareresults.h \
+    src/docinfo.h \
+    src/batchcompare.h \
+    src/commandlinemanager.h \
+    src/textitem.hpp \
+    src/aboutform.hpp \
+    src/optionsform.hpp \
+    src/helpform.hpp \
+    src/saveform.hpp \
+    src/generic.hpp \
+    src/sequence_matcher.hpp \
+    src/lineedit.hpp \
+    src/label.hpp
+
+SOURCES += \
+    src/mainwindow.cpp \
+    src/compare_engine.cpp \
+    src/pdfdocument.cpp \
+    src/pdfpage.cpp \
+    src/pure_diff.cpp \
+    src/pure_diff_text.cpp \
+    src/viewrenderer.cpp \
+    src/startupparameters.cpp \
+    src/utils.cpp \
+    src/status.cpp \
+    src/compareresults.cpp \
+    src/docinfo.cpp \
+    src/batchcompare.cpp \
+    src/commandlinemanager.cpp \
+    src/textitem.cpp \
+    src/aboutform.cpp \
+    src/optionsform.cpp \
+    src/helpform.cpp \
+    src/saveform.cpp \
+    src/generic.cpp \
+    src/sequence_matcher.cpp \
+    src/lineedit.cpp \
+    src/label.cpp \
+    src/main.cpp
+
+RESOURCES += resources.qrc
+
+TRANSLATIONS += \
+    confrontapdf_cz.ts \
+    confrontapdf_fr.ts \
+    confrontapdf_de.ts \
+    confrontapdf_es.ts
+
+CODECFORTR = UTF-8
 DEFINES += USE_QT6
 
 win32:RC_FILE = win.rc
-
-

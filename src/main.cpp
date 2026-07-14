@@ -105,10 +105,14 @@ int main(int argc, char *argv[])
     QFont::insertSubstitution("Serif", "Meiryo");
     QFont::insertSubstitution("Monospace", "Meiryo");
 
+
+
     //qputenv("POPPLER_DATADIR", "C:/PC処理/PC_共通PG/confrontapdf-Qt6-msvc/poppler_data");
+    qputenv("POPPLER_DATA", QCoreApplication::applicationDirPath().toUtf8() + "/share/poppler");
     qputenv("POPPLER_DATADIR", QCoreApplication::applicationDirPath().toUtf8() + "/share/poppler");
     qDebug() << "POPPLER_DATA =" << qgetenv("POPPLER_DATA");
     qDebug() << "POPPLER_DATADIR =" << qgetenv("POPPLER_DATADIR");
+    qputenv("POPPLER_DEBUG", "yes");
 
     QApplication::setStyle(QStyleFactory::create("Fusion"));
 
@@ -141,7 +145,7 @@ int main(int argc, char *argv[])
     app.setOrganizationName("ConfrontaPDF");
     app.setOrganizationDomain("ConfrontaPDF");
     app.setApplicationName(AboutForm::ProgramName);
-    app.setWindowIcon(QIcon(":/icon.png"));
+    app.setWindowIcon(QIcon(":images/icon.png"));
     qRegisterMetaType<PagePair>("PagePair");
 
     QTextStream out(stdout);
